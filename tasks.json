@@ -1,0 +1,85 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Restore profile persistence test dependencies",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"npm ci --prefix backend && npm ci --prefix frontend"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: API and frontend build",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/s",
+				"/c",
+				"node backend/test-api.js && npm --prefix frontend run build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Validate backend API tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"backend/test-api.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Validate Monitor Enlace role split",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"node --check backend/src/services/databaseService.js && node --check backend/src/middlewares/sessionAuth.js && node --check backend/src/controllers/analyticsController.js && node --check backend/src/controllers/gestorController.js && node --check backend/src/controllers/studentController.js && node --check backend/src/controllers/fileController.js && node --check backend/src/routes/api.routes.js && node --check backend/test-api.js && node backend/test-api.js && npm --prefix frontend run build && git diff --check"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Validate demo profiles and frontend build",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/s",
+				"/c",
+				"node backend/test-demo.js && node backend/test-api.js && npm --prefix frontend run build && git diff --check"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Validate demo removal and frontend",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/s",
+				"/c",
+				"node backend/test-api.js && npm --prefix frontend run build && git diff --check"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run backend API tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"backend/test-api.js"
+			],
+			"isBackground": false
+		}
+	]
+}

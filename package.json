@@ -1,0 +1,23 @@
+{
+  "name": "practicas-iud",
+  "version": "1.0.0",
+  "description": "Plataforma de Gestión y Seguimiento de Prácticas Profesionales - IU Digital de Antioquia",
+  "private": true,
+  "scripts": {
+    "start:backend": "cd backend && npm start",
+    "dev:backend": "cd backend && npm run dev",
+    "start:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "test:backend": "cd backend && node test-api.js"
+  },
+  "keywords": [
+    "iud",
+    "practicas-profesionales",
+    "nodejs",
+    "express",
+    "react",
+    "postgresql"
+  ],
+  "author": "Antigravity Senior Architect",
+  "license": "ISC"
+}
